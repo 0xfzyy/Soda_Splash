@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心动可乐消消乐</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/health_summary.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Socket.IO客户端库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+<body>
+    <!-- 欢迎界面和教程 -->
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-content">
+            <div class="game-logo">
+                <h1>🎮 心动可乐消消乐</h1>
+            </div>
+            
+            <div class="tutorial-container">
+                <h2>📚 游戏攻略</h2>
+                <div class="tutorial-steps">
+                    <!-- 第一页：游戏规则 -->
+                    <div class="tutorial-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>🎯 游戏规则</h3>
+                            <div class="rules-content">
+                                <div class="rule-item">
+                                    <span class="rule-icon">🎯</span>
+                                    <span class="rule-text">目标：通过交换相邻色块，形成3个或以上相同色块即可消除</span>
+                                </div>
+                                <div class="rule-item">
+                                    <span class="rule-icon">⭐</span>
+                                    <span class="rule-text">连击：连续消除可以获得连击加成，连击越多得分越高</span>
+                                </div>
+                                <div class="rule-item">
+                                    <span class="rule-icon">🎯</span>
+                                    <span class="rule-text">经典：固定5×4网格，专注消除技巧，挑战高分记录</span>
+                                </div>
+                                <div class="rule-item">
+                                    <span class="rule-icon">❤️</span>
+                                    <span class="rule-text">健康：实时监测心率，游戏健康两不误</span>
+                                </div>
+                            </div>
+                            <div class="step-visual">
+                                <div class="game-rules-demo">
+                                    <div class="rule-demo-item">
+                                        <div class="demo-title">基本消除</div>
+                                        <div class="demo-blocks">
+                                            <div class="demo-block red">❤️</div>
+                                            <div class="demo-block red">❤️</div>
+                                            <div class="demo-block red">❤️</div>
+                                        </div>
+                                        <div class="demo-arrow">→</div>
+                                        <div class="demo-result">消除！</div>
+                                    </div>
+                                    <div class="rule-demo-item">
+                                        <div class="demo-title">连击加成</div>
+                                        <div class="combo-demo">
+                                            <span class="combo-text">COMBO x3</span>
+                                            <div class="combo-multiplier">×3.0</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第二页：交换方法 -->
+                    <div class="tutorial-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>🔄 交换方法</h3>
+                            <div class="swap-content">
+                                <div class="swap-item">
+                                    <span class="swap-icon">🖱️</span>
+                                    <span class="swap-text">鼠标操作：点击相邻色块进行交换</span>
+                                </div>
+                                <div class="swap-item">
+                                    <span class="swap-icon">📱</span>
+                                    <span class="swap-text">触摸操作：触摸相邻色块进行交换</span>
+                                </div>
+                                <div class="swap-item">
+                                    <span class="swap-icon">⚠️</span>
+                                    <span class="swap-text">注意：只有形成消除的交换才会生效</span>
+                                </div>
+                            </div>
+                            <div class="step-visual">
+                                <div class="swap-demo">
+                                    <div class="swap-demo-item">
+                                        <div class="demo-title">交换演示</div>
+                                        <div class="swap-grid">
+                                            <div class="swap-cell">❤️</div>
+                                            <div class="swap-cell">💙</div>
+                                            <div class="swap-cell">💚</div>
+                                        </div>
+                                        <div class="swap-arrow">↔️</div>
+                                        <div class="swap-grid">
+                                            <div class="swap-cell">💙</div>
+                                            <div class="swap-cell">❤️</div>
+                                            <div class="swap-cell">💚</div>
+                                        </div>
+                                    </div>
+                                    <div class="swap-tips">
+                                        <div class="tip-item">
+                                            <span class="tip-icon">💡</span>
+                                            <span class="tip-text">交换前先观察，确保能形成消除</span>
+                                        </div>
+                                        <div class="tip-item">
+                                            <span class="tip-icon">💡</span>
+                                            <span class="tip-text">优先选择能形成连击的交换</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第三页：手势控制 -->
+                    <div class="tutorial-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>🖐️ 手势控制</h3>
+                            <div class="gesture-content">
+                                <div class="gesture-item">
+                                    <span class="gesture-icon">✋</span>
+                                    <span class="gesture-text">张开手掌：移动手掌，所在方块会亮起（悬停效果）</span>
+                                </div>
+                                <div class="gesture-item">
+                                    <span class="gesture-icon">✊</span>
+                                    <span class="gesture-text">握拳选择：握拳后方块显示绿色边框，表示已选择</span>
+                                </div>
+                                <div class="gesture-item">
+                                    <span class="gesture-icon">🔄</span>
+                                    <span class="gesture-text">拖拽交换：向上下左右拖动，松开手完成交换</span>
+                                </div>
+                            </div>
+                            <div class="step-visual">
+                                <div class="gesture-demo">
+                                    <div class="gesture-demo-item">
+                                        <div class="demo-title">手势操作流程</div>
+                                        <div class="gesture-flow">
+                                            <div class="flow-step">
+                                                <div class="flow-icon">✋</div>
+                                                <div class="flow-text">张开手掌</div>
+                                                <div class="flow-arrow">↓</div>
+                                            </div>
+                                            <div class="flow-step">
+                                                <div class="flow-icon">🎯</div>
+                                                <div class="flow-text">方块亮起</div>
+                                                <div class="flow-arrow">↓</div>
+                                            </div>
+                                            <div class="flow-step">
+                                                <div class="flow-icon">✊</div>
+                                                <div class="flow-text">握拳选择</div>
+                                                <div class="flow-arrow">↓</div>
+                                            </div>
+                                            <div class="flow-step">
+                                                <div class="flow-icon">🔄</div>
+                                                <div class="flow-text">拖拽交换</div>
+                                                <div class="flow-arrow">↓</div>
+                                            </div>
+                                            <div class="flow-step">
+                                                <div class="flow-icon">✅</div>
+                                                <div class="flow-text">交换成功</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="gesture-animation">
+                                        <div class="hand-animation">
+                                            <div class="hand-open">✋</div>
+                                            <div class="hand-closed">✊</div>
+                                        </div>
+                                        <div class="animation-text">手势识别动画</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tutorial-navigation">
+                    <button class="nav-btn prev-btn" id="prev-btn" onclick="prevTutorialStep()">← 上一步</button>
+                    <div class="step-indicators">
+                        <span class="step-dot active" data-step="1"></span>
+                        <span class="step-dot" data-step="2"></span>
+                        <span class="step-dot" data-step="3"></span>
+                    </div>
+                    <button class="nav-btn next-btn" id="next-btn" onclick="nextTutorialStep()">下一步 →</button>
+                </div>
+                
+                <button class="start-game-btn" id="start-game-btn" onclick="startGame()">🎮 开始游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主游戏界面 -->
+    <div class="game-container" id="game-container" style="display: none;">
+
+        
+        <div class="game-header">
+            <div class="game-title">🎮 心动可乐消消乐</div>
+            <div class="game-subtitle">Python手势控制版</div>
+        </div>
+        
+        <div class="game-main">
+            <div class="score-board" id="score-board">
+                <div class="score-section">
+                    <div class="score-item">
+                        <div class="score-label">网格</div>
+                        <div class="score-value" id="level">5×4</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">目标</div>
+                        <div class="score-value" id="target">∞</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">分数</div>
+                        <div class="score-value" id="score">0</div>
+                    </div>
+                </div>
+                
+                <div class="score-section">
+                    <div class="score-item">
+                        <div class="score-label">连击</div>
+                        <div class="score-value" id="combo">0</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">最高分</div>
+                        <div class="score-value" id="high-score">0</div>
+                    </div>
+                </div>
+
+
+                
+                <!-- 心率显示区域 -->
+                <div class="heart-rate-section">
+                    <div class="heart-rate-item">
+                        <span class="heart-icon">❤️</span>
+                        <span class="heart-rate-text" id="heart-rate-text">心率: -- BPM</span>
+                    </div>
+                    <button class="heart-summary-btn" id="heart-summary-btn" onclick="showHealthSummary()">健康总结</button>
+                </div>
+            </div>
+            
+            <div class="game-area">
+                <div id="app"></div>
+                <div class="control-buttons">
+                    <button id="btn" class="control-btn shuffle-btn">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">洗牌</span>
+                    </button>
+                    <button id="gesture-toggle" class="control-btn gesture-btn toggle-switch" onclick="toggleGestureMode()">
+                        <span class="toggle-icon">🔒</span>
+                        <span class="toggle-text">开启手势</span>
+                    </button>
+                    <button class="control-btn tips-btn" onclick="toggleTips()">
+                        <span class="btn-icon">💡</span>
+                        <span class="btn-text">游戏提示</span>
+                    </button>
+                            <button class="control-btn music-btn" onclick="toggleBackgroundMusic()">
+            <span class="btn-icon">🎵</span>
+            <span class="btn-text">背景音乐</span>
+        </button>
+        
+        <button class="control-btn custom-audio-btn" onclick="toggleCustomAudioPanel()">
+            <span class="btn-icon">🎧</span>
+            <span class="btn-text">自定义音频</span>
+        </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 提示模块 -->
+        <div class="tips-panel" id="tips-panel">
+            <div class="tips-header">
+                <h3>💡 游戏提示</h3>
+                <button class="tips-close" onclick="toggleTips()">×</button>
+            </div>
+            <div class="tips-content">
+                <div class="tip-item">
+                    <span class="tip-icon">🎯</span>
+                    <span class="tip-text">点击相邻色块进行交换，形成3个或以上相同色块即可消除</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon">🎮</span>
+                    <span class="tip-text">启用手势模式后，可用手势控制游戏，鼠标点击将被禁用</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon">🎯</span>
+                    <span class="tip-text">经典模式！固定5×4网格，专注消除技巧，挑战高分记录</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon">🔄</span>
+                    <span class="tip-text">洗牌按钮可以重新排列所有色块，帮助找到更好的消除机会</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-icon">📊</span>
+                    <span class="tip-text">查看消除次数和交换次数，挑战自己的操作效率</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 自定义音频控制面板 -->
+        <div class="custom-audio-panel" id="custom-audio-panel">
+            <div class="custom-audio-header">
+                <h3>🎧 自定义音频</h3>
+                <button class="custom-audio-close" onclick="toggleCustomAudioPanel()">×</button>
+            </div>
+            <div class="custom-audio-content">
+                <div class="audio-upload-section">
+                    <h4>📁 上传音频文件</h4>
+                    <input type="file" id="audio-file-input" accept="audio/*" multiple>
+                    <p class="audio-tip">支持格式：MP3, WAV, OGG, AAC</p>
+                </div>
+                
+                <div class="audio-playback-section">
+                    <h4>🎮 音频播放控制</h4>
+                    <div class="audio-item" id="audio-item-template" style="display: none;">
+                        <span class="audio-name"></span>
+                        <button class="play-btn">播放</button>
+                        <button class="stop-btn">停止</button>
+                        <button class="loop-btn">循环</button>
+                        <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="0.5">
+                    </div>
+                    <div id="audio-list"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 返回教程按钮 -->
+        <button class="back-to-tutorial-btn" onclick="showTutorial()">📚 重新查看教程</button>
+    </div>
+    
+    <!-- 音频资源系统 -->
+    <script src="assets/audio_config.js"></script>
+    <script src="assets/audio_manager.js"></script>
+    
+    <!-- 健康总结系统 -->
+    <script src="assets/health_summary.js"></script>
+    
+    <!-- 游戏脚本 -->
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,2294 @@
+ /* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 18px; /* 增大基础字体 */
+    font-weight: 400;
+    line-height: 1.6;
+    color: #ffffff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 欢迎界面 */
+.welcome-screen {
+    min-height: 100vh;
+    background: 
+        linear-gradient(135deg, #2c3e50 0%, #34495e 20%, #7f8c8d 40%, #95a5a6 60%, #bdc3c7 80%, #ecf0f1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 欢迎界面表情包装饰 */
+.welcome-screen::before {
+    content: '🎮';
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    font-size: 120px;
+    animation: welcomeEmoji 10s ease-in-out infinite;
+    z-index: 0;
+    opacity: 0.3;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.welcome-screen::after {
+    content: '🌟';
+    position: absolute;
+    bottom: 15%;
+    right: 20%;
+    font-size: 100px;
+    animation: welcomeEmoji 8s ease-in-out infinite reverse;
+    z-index: 0;
+    opacity: 0.3;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+/* 欢迎界面表情包动画 */
+@keyframes welcomeEmoji {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+.welcome-content {
+    max-width: 900px;
+    width: 90%;
+    text-align: center;
+    color: white;
+}
+
+.game-logo h1 {
+    font-size: 4rem; /* 增大标题字体 */
+    margin-bottom: 15px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    animation: bounceIn 1s ease-out 0.3s both;
+    color: #ffffff;
+}
+
+.subtitle {
+    font-size: 1.8rem; /* 增大副标题字体 */
+    opacity: 0.9;
+    margin-bottom: 50px;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* 教程容器 */
+.tutorial-container {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.1), rgba(127, 140, 141, 0.1), rgba(189, 195, 199, 0.1));
+    backdrop-filter: blur(10px);
+    border-radius: 0px; /* 改为直角 */
+    padding: 35px;
+    border: 2px solid rgba(44, 62, 80, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: slideInUp 1s ease-out 0.9s both;
+}
+
+.tutorial-container h2 {
+    font-size: 2.3rem; /* 增大教程标题字体 */
+    margin-bottom: 35px;
+    color: #ffd700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 教程步骤 */
+.tutorial-steps {
+    position: relative;
+    min-height: 400px; /* 增加高度以适应新内容 */
+    margin-bottom: 35px;
+}
+
+.tutorial-step {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.tutorial-step.active {
+    display: block;
+}
+
+.step-number {
+    display: inline-block;
+    width: 50px; /* 进一步增大步骤数字 */
+    height: 50px;
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    border-radius: 0px; /* 改为直角 */
+    color: white;
+    font-size: 1.6rem; /* 进一步增大字体 */
+    font-weight: bold;
+    line-height: 50px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.step-content h3 {
+    font-size: 2.2rem; /* 进一步增大步骤标题字体 */
+    margin-bottom: 25px;
+    color: #ffd700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 第一页：游戏规则样式 */
+.rules-content {
+    margin-bottom: 30px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.rule-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+    min-width: 40px;
+}
+
+.rule-text {
+    font-size: 1.5rem; /* 大字体 */
+    line-height: 1.6;
+    color: white;
+    font-weight: 500;
+}
+
+/* 游戏规则演示 */
+.game-rules-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.rule-demo-item {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.demo-title {
+    font-size: 1.4rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.demo-blocks {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.demo-block {
+    width: 50px; /* 进一步增大演示方块 */
+    height: 50px;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    border-radius: 0px; /* 改为直角 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.demo-block:hover {
+    transform: scale(1.1);
+}
+
+.demo-block.red {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+}
+
+.demo-arrow {
+    font-size: 2.5rem; /* 进一步增大箭头 */
+    color: #ffd700;
+    animation: pulse 2s infinite;
+    margin: 15px 0;
+}
+
+.demo-result {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.3rem; /* 进一步增大字体 */
+    animation: bounce 1s infinite;
+    display: inline-block;
+}
+
+/* 第二页：交换方法样式 */
+.swap-content {
+    margin-bottom: 30px;
+}
+
+.swap-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.swap-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+    min-width: 40px;
+}
+
+.swap-text {
+    font-size: 1.5rem; /* 大字体 */
+    line-height: 1.6;
+    color: white;
+    font-weight: 500;
+}
+
+/* 交换演示 */
+.swap-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.swap-demo-item {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.swap-grid {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.swap-cell {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    border-radius: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.swap-cell:hover {
+    transform: scale(1.1);
+}
+
+.swap-arrow {
+    font-size: 2rem;
+    color: #ffd700;
+    margin: 0 20px;
+    animation: slideRight 1.5s infinite;
+}
+
+.swap-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.tip-icon {
+    font-size: 1.5rem;
+    margin-right: 12px;
+    color: #ffd700;
+}
+
+.tip-text {
+    font-size: 1.2rem;
+    color: white;
+    font-weight: 500;
+}
+
+/* 第三页：手势控制样式 */
+.gesture-content {
+    margin-bottom: 30px;
+}
+
+.gesture-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.gesture-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+    min-width: 40px;
+}
+
+.gesture-text {
+    font-size: 1.5rem; /* 大字体 */
+    line-height: 1.6;
+    color: white;
+    font-weight: 500;
+}
+
+/* 手势演示 */
+.gesture-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.gesture-demo-item {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gesture-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-icon {
+    font-size: 2.5rem;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.flow-text {
+    font-size: 1.3rem;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.flow-arrow {
+    font-size: 1.8rem;
+    color: #ffd700;
+    animation: slideDown 1.5s infinite;
+}
+
+.gesture-animation {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hand-animation {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.hand-open, .hand-closed {
+    font-size: 3rem;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    animation: handWave 3s infinite;
+}
+
+.hand-closed {
+    animation: handClench 3s infinite;
+}
+
+.animation-text {
+    font-size: 1.2rem;
+    color: #ffd700;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* 连击演示样式 */
+.combo-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.combo-text {
+    font-size: 2rem; /* 进一步增大连击文字 */
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.combo-multiplier {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 18px;
+    font-size: 1.6rem; /* 进一步增大字体 */
+    font-weight: bold;
+    animation: scale 1.5s infinite;
+}
+
+/* 步骤可视化 */
+.step-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.demo-blocks {
+    display: flex;
+    gap: 8px;
+}
+
+.demo-block {
+    width: 45px; /* 增大演示方块 */
+    height: 45px;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    border-radius: 0px; /* 改为直角 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.demo-arrow {
+    font-size: 2.3rem; /* 增大箭头 */
+    color: #ffd700;
+    animation: pulse 2s infinite;
+}
+
+.demo-result {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1.1rem; /* 增大字体 */
+    animation: bounce 1s infinite;
+}
+
+.combo-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.combo-text {
+    font-size: 1.8rem; /* 增大连击文字 */
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.combo-multiplier {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 18px;
+    font-size: 1.4rem; /* 增大字体 */
+    font-weight: bold;
+    animation: scale 1.5s infinite;
+}
+
+.gesture-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.hand-icon {
+    font-size: 3.5rem; /* 增大手势图标 */
+    animation: wave 2s infinite;
+}
+
+.gesture-text {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px 25px;
+    border-radius: 18px;
+    font-size: 1.2rem; /* 增大字体 */
+}
+
+.level-progression {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.level-grid {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1.3rem; /* 增大字体 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.level-arrow {
+    font-size: 1.8rem; /* 增大箭头 */
+    color: #ffd700;
+    animation: slideRight 1.5s infinite;
+}
+
+/* 教程导航 */
+.tutorial-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+/* 导航按钮 */
+.nav-btn {
+    background: rgba(255, 255, 255, 0.15); /* 半透明白色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 30px; /* 增大按钮 */
+    border-radius: 0px; /* 改为直角 */
+    cursor: pointer;
+    font-size: 1.2rem; /* 增大字体 */
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.25); /* 悬停时增强透明度 */
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.step-indicators {
+    display: flex;
+    gap: 12px;
+}
+
+.step-dot {
+    width: 14px; /* 增大指示点 */
+    height: 14px;
+    border-radius: 0px; /* 改为直角 */
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.step-dot.active {
+    background: #ffd700;
+    transform: scale(1.2);
+}
+
+/* 开始游戏按钮 */
+.start-game-btn {
+    background: rgba(255, 107, 107, 0.2); /* 半透明红色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    color: white;
+    border: 2px solid rgba(255, 107, 107, 0.5); /* 半透明边框 */
+    padding: 22px 50px; /* 增大按钮 */
+    border-radius: 0px; /* 改为直角 */
+    font-size: 1.5rem; /* 增大字体 */
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    animation: pulse 2s infinite;
+}
+
+.start-game-btn:hover {
+    background: rgba(255, 107, 107, 0.3); /* 悬停时增强透明度 */
+    border-color: rgba(255, 107, 107, 0.7);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 主游戏界面 */
+.game-container {
+    min-height: 100vh;
+    background: 
+        linear-gradient(135deg, #2c3e50 0%, #34495e 25%, #7f8c8d 50%, #95a5a6 75%, #bdc3c7 100%);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    /* 确保整个容器居中 */
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 表情包彩色气泡背景 */
+.game-container::before {
+    content: '😊';
+    position: absolute;
+    top: -50px;
+    left: 10%;
+    font-size: 80px;
+    animation: bubbleFloat 8s ease-in-out infinite;
+    z-index: 0;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.game-container::after {
+    content: '🎮';
+    position: absolute;
+    top: -30px;
+    right: 15%;
+    font-size: 60px;
+    animation: bubbleFloat 6s ease-in-out infinite reverse;
+    z-index: 0;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+
+
+
+
+/* 饮料瀑布背景 - 改为表情包风格 */
+.game-container::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    width: 200px;
+    height: 200%;
+    background: linear-gradient(180deg, 
+        transparent 0%,
+        #ff6b9d 20%,
+        #feca57 40%,
+        #48dbfb 60%,
+        #ff9ff3 80%,
+        #54a0ff 100%
+    );
+    animation: beverageWaterfall 8s linear infinite;
+    transform: translateX(-50%);
+    z-index: 0;
+    border-radius: 100px;
+    filter: blur(3px);
+    opacity: 0.4;
+}
+
+.game-container::after {
+    content: '';
+    position: absolute;
+    top: -80%;
+    left: 60%;
+    width: 150px;
+    height: 180%;
+    background: linear-gradient(180deg, 
+        transparent 0%,
+        #ff9ff3 25%,
+        #54a0ff 50%,
+        #5f27cd 75%,
+        #00d2d3 100%
+    );
+    animation: beverageWaterfall 6s linear infinite reverse;
+    transform: translateX(-50%);
+    z-index: 0;
+    border-radius: 75px;
+    filter: blur(2px);
+    opacity: 0.3;
+}
+
+/* 饮料瀑布动画 */
+@keyframes beverageWaterfall {
+    0% {
+        top: -100%;
+        transform: translateX(-50%) rotate(0deg);
+    }
+    50% {
+        transform: translateX(-50%) rotate(180deg);
+    }
+    100% {
+        top: 100%;
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+/* 饮料气泡效果 */
+.bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: bubbleFloat 4s ease-in-out infinite;
+    z-index: 1;
+}
+
+.bubble:nth-child(1) {
+    width: 20px;
+    height: 20px;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    width: 15px;
+    height: 15px;
+    left: 40%;
+    animation-delay: 1s;
+}
+
+.bubble:nth-child(3) {
+    width: 25px;
+    height: 25px;
+    left: 60%;
+    animation-delay: 2s;
+}
+
+.bubble:nth-child(4) {
+    width: 18px;
+    height: 18px;
+    left: 80%;
+    animation-delay: 3s;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    100% {
+        bottom: 100vh;
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+/* 游戏头部 */
+.game-header {
+    text-align: center;
+    margin-bottom: 35px;
+    color: white;
+    /* 确保标题居中 */
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.game-header .game-title {
+    font-size: 3.5rem; /* 增大游戏标题字体 */
+    margin-bottom: 8px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+/* 删除副标题，游戏标题上移 */
+.game-header .game-subtitle {
+    display: none; /* 隐藏Python手势控制版字段 */
+}
+
+/* 游戏主体 */
+.game-main {
+    display: flex;
+    gap: 35px;
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    min-height: 700px; /* 增加高度避免重合 */
+    /* 确保主容器居中 */
+    align-items: center;
+    justify-content: center;
+    /* 改为水平布局，游戏在计分板旁边 */
+    flex-direction: row;
+    position: relative;
+    z-index: 10;
+}
+
+/* 计分板样式 */
+.score-board {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.1), rgba(127, 140, 141, 0.1), rgba(189, 195, 199, 0.1));
+    backdrop-filter: blur(10px);
+    border-radius: 0px; /* 改为直角 */
+    padding: 25px;
+    border: 2px solid rgba(44, 62, 80, 0.3);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    min-width: 300px; /* 增大计分板宽度 */
+    height: fit-content;
+    /* 计分板在左侧 */
+    order: 1;
+    /* 把计分板向上移 */
+    margin-top: -100px; /* 增加负边距，向上移动更多 */
+    align-self: flex-start; /* 对齐到顶部 */
+    position: relative; /* 添加相对定位 */
+    z-index: 10; /* 确保在最上层 */
+}
+
+.score-board::before {
+    content: '📊 游戏状态';
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+
+
+.score-section {
+    margin-bottom: 25px;
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3rem; /* 增大标签字体 */
+    font-weight: 500;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.score-value {
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 1.6rem; /* 增大数值字体 */
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.gesture-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 0px; /* 改为直角 */
+    margin-top: 25px;
+}
+
+.status-icon {
+    font-size: 1.4rem; /* 增大图标 */
+}
+
+.status-text {
+    color: white;
+    font-size: 1.3rem; /* 增大字体 */
+    font-weight: 500;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+/* 游戏区域 */
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: row; /* 改为水平布局，游戏和按钮并排 */
+    align-items: center;
+    justify-content: flex-start; /* 左对齐 */
+    gap: 30px; /* 减少间距 */
+    min-height: 600px; /* 增加高度 */
+    position: relative; /* 添加相对定位，为绝对定位的子元素提供参考 */
+    /* 确保游戏区域在页面中央 */
+    width: 100%;
+    height: 100%;
+    /* 游戏区域在右侧 */
+    order: 2;
+}
+
+#app {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0px; /* 改为直角 */
+    padding: 20px; /* 减少内边距 */
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    position: relative; /* 改回相对定位 */
+    min-height: 400px; /* 减少游戏区域高度 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 把游戏向右移并上移到最上面 */
+    margin-left: 50px; /* 右边距设为50px，向右移 */
+    margin-right: auto;
+    margin-top: -300px; /* 进一步增加负边距，上移到更极限位置 */
+    /* 确保色块居中显示 */
+    width: fit-content;
+    height: fit-content;
+    /* 缩小游戏区域 */
+    max-width: 500px;
+    max-height: 400px;
+    /* 游戏在左侧 */
+    order: 1;
+}
+
+.control-buttons {
+    display: flex;
+    flex-direction: column; /* 改为垂直布局，按钮垂直排列 */
+    gap: 15px; /* 减少按钮间距 */
+    flex-wrap: wrap;
+    justify-content: center;
+    /* 改为相对定位，独立显示在页面最下方 */
+    position: relative;
+    padding: 20px 0; /* 减少内边距 */
+    width: auto; /* 自适应宽度 */
+    background: transparent; /* 移除背景 */
+    border: none; /* 移除边框 */
+    /* 按钮在右侧 */
+    order: 2;
+    /* 调整位置 */
+    margin-top: -300px; /* 与游戏区域对齐到极限位置 */
+    margin-left: 70px; /* 与游戏区域保持距离，向右移 */
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* 减少图标和文字间距 */
+    background: rgba(255, 255, 255, 0.15); /* 半透明白色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px; /* 减少按钮内边距 */
+    border-radius: 0px; /* 改为直角 */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px; /* 减少按钮宽度 */
+    min-height: 80px; /* 减少按钮高度 */
+    /* 优化按钮样式 */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.25); /* 悬停时增强透明度 */
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px) scale(1.05); /* 增加悬停效果 */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.control-btn:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.btn-icon {
+    font-size: 1.8rem; /* 调整图标大小 */
+    /* 优化图标样式 */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.control-btn:hover .btn-icon {
+    transform: scale(1.1);
+}
+
+.btn-text {
+    font-size: 1.2rem; /* 调整文字大小 */
+    font-weight: 600; /* 调整字体粗细 */
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    /* 优化文字样式 */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+/* 按钮特殊样式 */
+.shuffle-btn {
+    background: rgba(78, 205, 196, 0.2); /* 半透明青色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    border-color: rgba(78, 205, 196, 0.5); /* 半透明青色边框 */
+}
+
+.shuffle-btn:hover {
+    background: rgba(78, 205, 196, 0.3); /* 悬停时增强透明度 */
+    border-color: rgba(78, 205, 196, 0.7);
+    box-shadow: 0 12px 30px rgba(78, 205, 196, 0.4);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 手势按钮特殊样式 - 全新设计 */
+.gesture-btn {
+    /* 基础样式 */
+    background: #2c3e50;
+    border: 3px solid #3498db;
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    
+    /* 尺寸和布局 */
+    min-width: 140px;
+    min-height: 90px;
+    padding: 20px 25px;
+    border-radius: 0px;
+    
+    /* 定位和显示 */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    
+    /* 过渡效果 */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* 阴影效果 */
+    box-shadow: 
+        0 6px 20px rgba(52, 152, 219, 0.3),
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 手势按钮悬停效果 */
+.gesture-btn:hover {
+    background: #34495e;
+    border-color: #5dade2;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        0 12px 30px rgba(52, 152, 219, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* 手势按钮激活状态 */
+.gesture-btn.active {
+    background: #27ae60;
+    border-color: #2ecc71;
+    box-shadow: 
+        0 8px 25px rgba(39, 174, 96, 0.5),
+        0 3px 10px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    animation: activeGlow 2s ease-in-out infinite alternate;
+}
+
+/* 手势按钮激活悬停 */
+.gesture-btn.active:hover {
+    background: #2ecc71;
+    border-color: #58d68d;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 
+        0 10px 30px rgba(39, 174, 96, 0.6),
+        0 5px 15px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* 激活状态发光动画 */
+@keyframes activeGlow {
+    0% {
+        box-shadow: 
+            0 8px 25px rgba(39, 174, 96, 0.5),
+            0 3px 10px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    100% {
+        box-shadow: 
+            0 8px 25px rgba(39, 174, 96, 0.7),
+            0 3px 10px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3),
+            0 0 20px rgba(39, 174, 96, 0.4);
+    }
+}
+
+/* 手势按钮图标样式 */
+.gesture-btn .toggle-icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.gesture-btn:hover .toggle-icon {
+    transform: scale(1.1);
+}
+
+.gesture-btn.active .toggle-icon {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+/* 手势按钮文字样式 */
+.gesture-btn .toggle-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    transition: all 0.3s ease;
+}
+
+.gesture-btn:hover .toggle-text {
+    color: #ecf0f1;
+}
+
+.gesture-btn.active .toggle-text {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* 手势按钮文字样式 */
+.toggle-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    color: #ecf0f1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+    transition: all 0.3s ease;
+}
+
+.gesture-btn.active .toggle-text {
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* 手势按钮图标样式 */
+.toggle-icon {
+    font-size: 1.6rem;
+    color: #ecf0f1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.gesture-btn.active .toggle-icon {
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* 开关按钮样式 */
+.toggle-switch {
+    position: relative;
+    border-radius: 0px !important; /* 改为直角 */
+    min-width: 120px !important; /* 调整宽度 */
+    min-height: 120px !important; /* 调整高度 */
+    padding: 0 !important; /* 移除内边距 */
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52) !important; /* 关闭状态颜色 */
+    border: 4px solid #ffffff !important;
+    transition: all 0.3s ease !important;
+}
+
+.toggle-switch.active {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d) !important; /* 开启状态颜色 */
+    transform: scale(1.05);
+}
+
+.toggle-switch:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 开关图标样式 */
+.toggle-icon {
+    font-size: 3rem !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+    transition: all 0.3s ease !important;
+}
+
+.toggle-switch.active .toggle-icon {
+    content: '🔓'; /* 开启状态显示解锁图标 */
+}
+
+.tips-btn {
+    background: rgba(254, 202, 87, 0.2); /* 半透明黄色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    border-color: rgba(254, 202, 87, 0.5); /* 半透明黄色边框 */
+}
+
+.tips-btn:hover {
+    background: rgba(254, 202, 87, 0.3); /* 悬停时增强透明度 */
+    border-color: rgba(254, 202, 87, 0.7);
+    box-shadow: 0 12px 30px rgba(254, 202, 87, 0.4);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 提示模块 */
+.tips-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 35px;
+    border-radius: 0px; /* 改为直角 */
+    border: 3px solid #ffd700;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+    max-width: 550px; /* 增大提示面板 */
+    width: 90%;
+}
+
+.tips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 18px;
+}
+
+.tips-header h3 {
+    color: #ffd700;
+    font-size: 2.2rem; /* 增大标题字体 */
+    margin: 0;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tips-close {
+    background: rgba(255, 215, 0, 0.1); /* 半透明金色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    border: 1px solid rgba(255, 215, 0, 0.3); /* 半透明边框 */
+    color: #ffd700;
+    font-size: 2.3rem; /* 增大关闭按钮 */
+    cursor: pointer;
+    padding: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 0px; /* 改为直角 */
+    transition: all 0.3s ease;
+}
+
+.tips-close:hover {
+    background: rgba(255, 215, 0, 0.2); /* 悬停时增强透明度 */
+    border-color: rgba(255, 215, 0, 0.5);
+    transform: rotate(90deg);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.tips-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border-left: 4px solid #ffd700;
+}
+
+.tip-icon {
+    font-size: 1.7rem; /* 增大图标 */
+    flex-shrink: 0;
+}
+
+.tip-text {
+    line-height: 1.8;
+    font-size: 1.4rem; /* 增大文字 */
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+/* 自定义音频面板样式 */
+.custom-audio-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 35px;
+    border-radius: 0px; /* 改为直角 */
+    border: 3px solid #ffd700;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+    max-width: 650px; /* 增大音频面板 */
+    width: 90%;
+}
+
+.custom-audio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 18px;
+}
+
+.custom-audio-header h3 {
+    color: #ffd700;
+    font-size: 2.2rem; /* 增大标题字体 */
+    margin: 0;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.custom-audio-close {
+    background: rgba(255, 215, 0, 0.1); /* 半透明金色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    border: 1px solid rgba(255, 215, 0, 0.3); /* 半透明边框 */
+    color: #ffd700;
+    font-size: 2.3rem; /* 增大关闭按钮 */
+    cursor: pointer;
+    padding: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 0px; /* 改为直角 */
+    transition: all 0.3s ease;
+}
+
+.custom-audio-close:hover {
+    background: rgba(255, 215, 0, 0.2); /* 悬停时增强透明度 */
+    border-color: rgba(255, 215, 0, 0.5);
+    transform: rotate(90deg);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.custom-audio-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.audio-upload-section {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border-left: 4px solid #ffd700;
+}
+
+.audio-upload-section h4 {
+    color: #ffd700;
+    font-size: 1.6rem;
+    margin: 0 0 15px 0;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 600;
+}
+
+#audio-file-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed rgba(255, 215, 0, 0.5);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#audio-file-input:hover {
+    border-color: #ffd700;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.audio-tip {
+    margin: 10px 0 0 0;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+}
+
+.audio-playback-section h4 {
+    color: #ffd700;
+    font-size: 1.6rem;
+    margin: 0 0 15px 0;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 600;
+}
+
+.audio-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 3px solid #ffd700;
+}
+
+.audio-name {
+    flex: 1;
+    font-weight: 600;
+    color: white;
+    font-size: 1.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.play-btn, .stop-btn, .loop-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 60px;
+}
+
+.play-btn {
+    background: #28a745;
+    color: white;
+}
+
+.play-btn:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+.stop-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.stop-btn:hover {
+    background: #c82333;
+    transform: scale(1.05);
+}
+
+.loop-btn {
+    background: #ffc107;
+    color: #212529;
+}
+
+.loop-btn:hover {
+    background: #e0a800;
+    transform: scale(1.05);
+}
+
+.volume-slider {
+    width: 80px;
+    cursor: pointer;
+    accent-color: #ffd700;
+}
+
+/* 返回教程按钮 */
+.back-to-tutorial-btn {
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+    background: rgba(78, 205, 196, 0.2); /* 半透明青色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    color: white;
+    border: 2px solid rgba(78, 205, 196, 0.5); /* 半透明边框 */
+    padding: 18px 30px; /* 增大按钮 */
+    border-radius: 0px; /* 改为直角 */
+    font-size: 1.4rem; /* 增大字体 */
+    font-weight: 600;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.back-to-tutorial-btn:hover {
+    background: rgba(78, 205, 196, 0.3); /* 悬停时增强透明度 */
+    border-color: rgba(78, 205, 196, 0.7);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .game-main {
+        flex-direction: row; /* 保持水平布局 */
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        min-height: 800px; /* 增加高度避免重合 */
+    }
+    
+    .score-board {
+        min-width: auto;
+        width: auto;
+        max-width: 350px; /* 减少计分板最大宽度 */
+        order: 1;
+        /* 把计分板向上移 */
+        margin-top: -50px; /* 负边距，向上移动 */
+        align-self: flex-start; /* 对齐到顶部 */
+    }
+    
+    .game-area {
+        order: 2;
+        flex: 1;
+        min-height: 500px; /* 增加高度 */
+        gap: 30px;
+        /* 保持水平布局，游戏和按钮并排 */
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    #app {
+        /* 保持相对定位，游戏往左移并上移到最上面 */
+        position: relative;
+        margin-left: 0; /* 左边距设为0，往左移 */
+        margin-right: auto;
+        margin-top: -100px; /* 大幅增加负边距，上移到最上面 */
+        /* 调整游戏区域大小 */
+        max-width: 450px;
+        max-height: 350px;
+        /* 游戏在左侧 */
+        order: 1;
+    }
+    
+    .control-buttons {
+        /* 按钮在右侧 */
+        order: 2;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: -100px; /* 与游戏区域对齐 */
+        margin-left: 20px; /* 与游戏区域保持距离 */
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-content {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .game-logo h1 {
+        font-size: 3rem; /* 调整小屏幕字体 */
+    }
+    
+    .subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .tutorial-container {
+        padding: 25px;
+    }
+    
+    .tutorial-container h2 {
+        font-size: 2rem;
+    }
+    
+    .step-content h3 {
+        font-size: 1.6rem;
+    }
+    
+    .step-content p {
+        font-size: 1.2rem;
+    }
+    
+    .game-main {
+        min-height: 700px; /* 调整高度 */
+        gap: 15px;
+        padding: 0 15px;
+        /* 改为垂直布局，小屏幕垂直排列 */
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .score-board {
+        order: 1;
+        width: 100%;
+        max-width: 500px;
+        /* 把计分板向上移 */
+        margin-top: -30px; /* 小屏幕减少向上移动距离 */
+        align-self: flex-start; /* 对齐到顶部 */
+    }
+    
+    .game-area {
+        order: 2;
+        min-height: 450px;
+        gap: 25px;
+        /* 小屏幕改为垂直布局 */
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    #app {
+        /* 保持相对定位，游戏往左移并上移到最上面 */
+        position: relative;
+        margin-left: 0; /* 左边距设为0，往左移 */
+        margin-right: auto;
+        margin-top: -80px; /* 小屏幕大幅增加向上移动距离 */
+        min-height: 400px;
+        /* 调整游戏区域大小 */
+        max-width: 400px;
+        max-height: 300px;
+        /* 小屏幕游戏居中 */
+        order: 1;
+    }
+    
+    .control-buttons {
+        /* 小屏幕按钮在游戏下方 */
+        order: 2;
+        flex-direction: row;
+        gap: 15px;
+        margin-top: 20px; /* 与游戏区域保持距离 */
+        margin-left: 0; /* 重置左边距 */
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        width: 100%;
+    }
+    
+    .control-btn {
+        min-width: 110px;
+        min-height: 75px;
+        padding: 15px 20px;
+    }
+    
+    .btn-icon {
+        font-size: 1.7rem;
+    }
+    
+    .btn-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header .game-title {
+        font-size: 2.5rem; /* 调整移动端字体 */
+    }
+    
+    .game-header .game-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .score-board {
+        padding: 20px;
+        /* 把计分板向上移 */
+        margin-top: -20px; /* 移动端减少向上移动距离 */
+        align-self: flex-start; /* 对齐到顶部 */
+    }
+    
+    .tips-panel {
+        padding: 25px;
+        margin: 20px;
+        max-width: 90%;
+    }
+    
+    .game-main {
+        min-height: 600px; /* 调整移动端高度 */
+        gap: 10px;
+        padding: 0 10px;
+        /* 确保主容器居中 */
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    
+    .score-board {
+        order: 1;
+        width: 100%;
+        max-width: 100%;
+        /* 把计分板向上移 */
+        margin-top: -20px; /* 移动端减少向上移动距离 */
+        align-self: flex-start; /* 对齐到顶部 */
+    }
+    
+    .game-area {
+        order: 2;
+        min-height: 400px;
+        gap: 20px;
+        /* 移动端保持垂直布局 */
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    #app {
+        /* 保持相对定位，游戏往左移并上移到最上面 */
+        position: relative;
+        margin-left: 0; /* 左边距设为0，往左移 */
+        margin-right: auto;
+        margin-top: -60px; /* 移动端大幅增加向上移动距离 */
+        min-height: 350px;
+        padding: 15px;
+        /* 调整游戏区域大小 */
+        max-width: 350px;
+        max-height: 250px;
+        /* 移动端游戏居中 */
+        order: 1;
+    }
+    
+    .control-buttons {
+        /* 移动端按钮在游戏下方 */
+        order: 2;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+        margin-top: 15px;
+        margin-left: 0; /* 重置左边距 */
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+    }
+    
+    .control-btn {
+        width: 100%;
+        max-width: 250px;
+        min-height: 70px;
+        padding: 15px 20px;
+    }
+    
+    .btn-icon {
+        font-size: 1.6rem;
+    }
+    
+    .btn-text {
+        font-size: 1rem;
+    }
+    
+    .back-to-tutorial-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 15px 25px;
+        font-size: 1.1rem;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes scale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    75% { transform: rotate(-20deg); }
+}
+
+@keyframes slideRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+@keyframes slideDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 游戏方块样式 */
+.cell {
+    width: 120px;
+    height: 120px;
+    border: 4px solid #666; /* 加粗边框 */
+    border-radius: 0px; /* 改为直角，与页面风格统一 */
+    transition: 0.3s;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.15); /* 半透明白色背景 */
+    backdrop-filter: blur(8px); /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(8px); /* Safari兼容 */
+    box-shadow: 
+        0 0 0 3px rgba(0, 0, 0, 0.8), /* 外阴影 */
+        inset 0 0 0 2px rgba(255, 255, 255, 0.1), /* 内高光 */
+        0 4px 8px rgba(0, 0, 0, 0.4); /* 立体阴影 */
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* SVG图片样式增强 */
+.cell img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    opacity: 0.85; /* 添加半透明效果 */
+    filter: 
+        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3))
+        blur(0.5px); /* 添加轻微模糊效果 */
+    transition: all 0.3s ease;
+}
+
+.cell:hover img {
+    transform: scale(1.1);
+    opacity: 1; /* 悬停时完全不透明 */
+    filter: 
+        drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5))
+        blur(0px); /* 悬停时取消模糊 */
+}
+
+.cell.gesture-hover img {
+    transform: scale(1.05);
+    opacity: 0.95; /* 手势悬停时稍微透明 */
+    filter: 
+        drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6))
+        blur(0.3px); /* 轻微模糊 */
+}
+
+.cell.selected img {
+    transform: scale(1.1);
+    opacity: 1; /* 选中时完全不透明 */
+    filter: 
+        drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7))
+        blur(0px); /* 选中时取消模糊 */
+}
+
+/* 不同颜色的方块 - 改为半透明背景，保留边框颜色 */
+.cell.color-0 {
+    background: rgba(255, 71, 87, 0.2); /* 半透明红色背景 */
+    border-color: #ff4757; /* 红色边框 */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cell.color-1 {
+    background: rgba(0, 210, 211, 0.2); /* 半透明青色背景 */
+    border-color: #00d2d3; /* 青色边框 */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cell.color-2 {
+    background: rgba(84, 160, 255, 0.2); /* 半透明蓝色背景 */
+    border-color: #54a0ff; /* 蓝色边框 */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cell.color-3 {
+    background: rgba(255, 159, 243, 0.2); /* 半透明黄色背景 */
+    border-color: #ff9ff3; /* 黄色边框 */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cell.color-4 {
+    background: rgba(95, 39, 205, 0.2); /* 半透明紫色背景 */
+    border-color: #5f27cd; /* 紫色边框 */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cell.color-5 {
+    background: rgba(0, 210, 211, 0.2); /* 半透明绿色背景 */
+    border-color: #00d2d3; /* 绿色边框 */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* 方块内容样式 - 使用统一的符号 */
+.cell::before {
+    content: '★'; /* 使用星形符号 */
+    font-size: 3.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.cell:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.25); /* 增强白色半透明背景 */
+    border-color: #999; /* 悬停时边框变亮 */
+    backdrop-filter: blur(12px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 
+        0 0 0 3px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.2),
+        0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.cell:hover::before {
+    transform: scale(1.2);
+    color: #ffffff;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* 手势悬停和选择状态 */
+.cell.gesture-hover {
+    transform: scale(1.1);
+    transition: 0.3s;
+    z-index: 100;
+    border: 4px solid #ffff00; /* 悬停时显示黄色边框 */
+    border-radius: 0px; /* 保持直角 */
+    background: rgba(255, 255, 0, 0.2); /* 增强黄色半透明背景 */
+    backdrop-filter: blur(15px); /* 增强模糊效果 */
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 
+        0 0 0 3px rgba(255, 255, 0, 0.4), /* 外发光 */
+        0 0 15px rgba(255, 255, 0, 0.3), /* 光晕效果 */
+        0 4px 8px rgba(0, 0, 0, 0.4); /* 立体阴影 */
+}
+
+.cell.selected {
+    border: 5px solid #ffff00; /* 加粗选中边框 */
+    border-radius: 0px; /* 保持直角 */
+    background: rgba(255, 255, 0, 0.3); /* 增强黄色半透明背景 */
+    backdrop-filter: blur(20px); /* 最强模糊效果 */
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+        0 0 0 4px rgba(255, 255, 0, 0.6), /* 外发光 */
+        0 0 20px rgba(255, 255, 0, 0.5), /* 光晕效果 */
+        0 4px 8px rgba(0, 0, 0, 0.4); /* 立体阴影 */
+    z-index: 200;
+}
+
+@keyframes selectedGlow {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(255, 255, 0, 0.6), 0 0 20px rgba(255, 255, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 255, 0, 0.8), 0 0 30px rgba(255, 255, 0, 0.7), 0 4px 8px rgba(0, 0, 0, 0.4); }
+}
+
+/* 方块消除动画 */
+.cell.removing {
+    animation: cellRemove 0.5s ease-out forwards;
+}
+
+@keyframes cellRemove {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* 方块下落动画 */
+.cell.falling {
+    animation: cellFall 0.8s ease-in forwards;
+}
+
+@keyframes cellFall {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 方块出现动画 */
+.cell.appearing {
+    animation: cellAppear 0.6s ease-out forwards;
+}
+
+@keyframes cellAppear {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+
+
+
+
+
+/* 心率显示区域样式 */
+.heart-rate-section {
+    margin-top: 25px;
+    padding: 18px;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 0px;
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.heart-rate-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.heart-icon {
+    font-size: 1.8rem;
+    color: #ff6b6b;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+.heart-rate-text {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 500;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+.heart-summary-btn {
+    background: rgba(255, 107, 107, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 107, 107, 0.5);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 0px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.heart-summary-btn:hover {
+    background: rgba(255, 107, 107, 0.3);
+    border-color: rgba(255, 107, 107, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 心跳动画 */
+@keyframes heartBeat {
+    0% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.3);
+    }
+    28% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(1.3);
+    }
+    70% {
+        transform: scale(1);
+    }
+}
+
+/* 新增手势动画 */
+@keyframes handWave {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(10deg) scale(1.1); }
+    50% { transform: rotate(0deg) scale(1); }
+    75% { transform: rotate(-10deg) scale(1.1); }
+}
+
+@keyframes handClench {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 拖拽脉冲动画 */
+@keyframes dragPulse {
+    0% {
+        box-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00ff00, 0 0 50px #00ff00;
+    }
+    50% {
+        box-shadow: 0 0 25px #00ff00, 0 0 35px #00ff00, 0 0 45px #00ff00, 0 0 55px #00ff00;
+    }
+    100% {
+        box-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00ff00, 0 0 50px #00ff00;
+    }
+}
+
